@@ -1,0 +1,30 @@
+;;;; demo.lisp
+;;;; Live coding demo for our Lisp presentation
+;;;; By Luisania Fernandez & Partner Name
+;;;;
+;;;; Run it online: https://onecompiler.com/commonlisp
+;;;; (paste this whole file in and press Run)
+
+;;; 1. Prefix math: operator first, then the numbers
+(print (* (+ 3 4) 5))                 ; => 35
+
+;;; 2. Variables
+(defvar *name* "Luisania")
+(format t "~%Hello, ~a!~%" *name*)    ; => Hello, Luisania!
+
+;;; 3. Defining a function: recursive factorial
+(defun factorial (n)
+  (if (<= n 1)
+      1
+      (* n (factorial (- n 1)))))
+
+(print (factorial 5))                 ; => 120
+(print (factorial 30))                ; => 265252859812191058636308480000000 (bignums!)
+
+;;; 4. Lists and higher-order functions
+(print (mapcar (lambda (x) (* x x)) '(1 2 3 4 5)))   ; => (1 4 9 16 25)
+
+;;; 5. Code is data (homoiconicity)
+(defvar *code* '(+ 1 2 3))            ; this is just a list...
+(print *code*)                        ; => (+ 1 2 3)
+(print (eval *code*))                 ; ...but we can run it! => 6
