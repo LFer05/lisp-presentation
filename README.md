@@ -2,7 +2,7 @@
 
 Code from our class presentation on **Lisp**, the second-oldest high-level programming language still in use (created in 1958 by John McCarthy).
 
-**By:** Luisania Fernandez & Partner Name
+**By:** Diego Martinez & Luisania Fernandez
 
 ## What the demo shows
 
