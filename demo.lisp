@@ -28,3 +28,32 @@
 (defvar *code* '(+ 1 2 3))            ; this is just a list...
 (print *code*)                        ; => (+ 1 2 3)
 (print (eval *code*))                 ; ...but we can run it! => 6
+
+;;; 6. Homoiconicity with Macros
+
+;; C/C++ Style For Loop
+(defmacro for (variable value condition end_statement &body body)
+  ;; ` allows use of , / ,@
+  `(let ((,variable ,value))
+     ;; , evaluates symbol and ,@ splices list in
+     (loop while ,condition do (progn ,@body ,end_statement))
+     )
+  )
+
+(for i 0 (<= i 5) (setf i (+ i 1))
+  (write i)
+  (format t " ")
+  )
+
+;; Macro making Macro
+(defmacro make_print(token)
+  (let ((sym (intern (string-upcase (format nil "print_~A" token)))))
+    `(defmacro ,sym() (progn
+      (format t "~A" ,token)
+      (terpri)
+      ))
+    )
+  )
+
+(make_print "hello_world")
+(print_hello_world)
