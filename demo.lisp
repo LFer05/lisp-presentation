@@ -67,7 +67,7 @@
        (subtypep (type-of a) (type-of b)))
 )
 
-(print (same-type 'integer 3 2))
+(print (same-type 3 2))
 (print (same-type 1 "1"))
 
 (terpri)
