@@ -1,4 +1,4 @@
 .PHONY: run
 
 run:
-	sbcl --script demo.lsp
+	sbcl --script demo.lisp
