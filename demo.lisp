@@ -56,11 +56,19 @@
     )
   )
 
-(terpri)
-(terpri)
+(terpri) (terpri)
 
 (make_print "hello_world")
 (print_hello_world)
+
+;;; 7. Reflection
+(defun same-type (a b)
+  (and (subtypep (type-of b) (type-of a))
+       (subtypep (type-of a) (type-of b)))
+)
+
+(print (same-type 'integer 3 2))
+(print (same-type 1 "1"))
 
 (terpri)
 
@@ -69,7 +77,7 @@
 ;;;  This is alot we probably won't
 ;;; ============================================
 
-;;; Object Oriented Programming
+;;; 8. Object Oriented Programming
 
 ;; Function generics are made
 (defgeneric description (object)
@@ -77,13 +85,13 @@
 
 ;; Defined per type
 (defmethod description ((object integer))
-  (format t "The integer ~D" object)
   (terpri)
+  (format t "The integer ~D" object)
 )
 
 (defmethod description ((object float))
-  (format t "The float ~3,3f" object)
   (terpri)
+  (format t "The float ~3,3f" object)
 )
 
 (description 10)
@@ -118,10 +126,10 @@
 
 ;; Description method for vehicle
 (defmethod description ((object vehicle))
+  (terpri)
   (format t "Vehicle (Speed: ")
   (write (vehicle-speed object))
   (format t ")")
-  (terpri)
   )
 
 ;; Method of superclass inherited
@@ -129,12 +137,12 @@
 
 ;; Method defined for bicycle
 (defmethod description ((object bicycle))
+  (terpri)
   (format t "Bicycle: (Speed: ")
   (write (vehicle-speed object))
   (format t ", Mass: ")
   (write (bicycle-mass object))
   (format t ")")
-  (terpri)
   )
 
 (description *bicycle*)
