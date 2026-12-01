@@ -30,7 +30,6 @@
 (print (eval *code*))                 ; ...but we can run it! => 6
 
 ;;; 6. Homoiconicity with Macros
-
 ;; C/C++ Style For Loop
 (defmacro for (variable value condition end_statement &body body)
   ;; ` allows use of , / ,@
@@ -40,8 +39,10 @@
      )
   )
 
+(terpri)
+
 (for i 0 (<= i 5) (setf i (+ i 1))
-  (write i)
+  (print i)
   (format t " ")
   )
 
@@ -54,6 +55,9 @@
       ))
     )
   )
+
+(terpri)
+(terpri)
 
 (make_print "hello_world")
 (print_hello_world)
