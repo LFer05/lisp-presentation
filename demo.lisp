@@ -61,3 +61,80 @@
 
 (make_print "hello_world")
 (print_hello_world)
+
+(terpri)
+
+;;; ============================================
+;;;  Everything here is incase we have the time
+;;;  This is alot we probably won't
+;;; ============================================
+
+;;; Object Oriented Programming
+
+;; Function generics are made
+(defgeneric description (object)
+  (:documentation "Return a description of an object"))
+
+;; Defined per type
+(defmethod description ((object integer))
+  (format t "The integer ~D" object)
+  (terpri)
+)
+
+(defmethod description ((object float))
+  (format t "The float ~3,3f" object)
+  (terpri)
+)
+
+(description 10)
+
+(description 3.14)
+
+;; Empty parenthesis are super classes
+(defclass vehicle ()
+  ;; Accessor & Reader act like functions that
+  ;;   work on class & subclass to return class' variable
+  ((speed :accessor vehicle-speed
+          :initarg :speed
+          :type real
+          :documentation "The vehicle's current speed."))
+  (:documentation "The base class of vehicles")
+  )
+
+(defclass bicycle (vehicle)
+  ((mass :reader bicycle-mass
+         :initarg :mass
+         :type real
+         :documentation "The bike's mass."
+    ))
+  (:documentation "A bicycle")
+  )
+
+;; Create instance
+(defvar *bicycle* (make-instance 'bicycle 
+  :mass 10
+  :speed 12
+  ))
+
+;; Description method for vehicle
+(defmethod description ((object vehicle))
+  (format t "Vehicle (Speed: ")
+  (write (vehicle-speed object))
+  (format t ")")
+  (terpri)
+  )
+
+;; Method of superclass inherited
+(description *bicycle*)
+
+;; Method defined for bicycle
+(defmethod description ((object bicycle))
+  (format t "Bicycle: (Speed: ")
+  (write (vehicle-speed object))
+  (format t ", Mass: ")
+  (write (bicycle-mass object))
+  (format t ")")
+  (terpri)
+  )
+
+(description *bicycle*)
