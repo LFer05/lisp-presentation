@@ -1,6 +1,6 @@
 ;;;; demo.lisp
 ;;;; Live coding demo for our Lisp presentation
-;;;; By Luisania Fernandez & Partner Name
+;;;; By Luisania Fernandez & Diego Martinez
 ;;;;
 ;;;; Run it online: https://onecompiler.com/commonlisp
 ;;;; (paste this whole file in and press Run)
@@ -9,8 +9,8 @@
 (print (* (+ 3 4) 5))                 ; => 35
 
 ;;; 2. Variables
-(defvar *name* "Luisania")
-(format t "~%Hello, ~a!~%" *name*)    ; => Hello, Luisania!
+(defvar *name* "Student")
+(format t "~%Hello, ~a!~%" *name*)    ; => Hello, Student!
 
 ;;; 3. Defining a function: recursive factorial
 (defun factorial (n)
